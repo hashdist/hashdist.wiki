@@ -1,1 +1,1 @@
-Welcome to the hashdist wiki!
+[[Python]]

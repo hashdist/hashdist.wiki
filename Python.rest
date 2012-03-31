@@ -19,3 +19,6 @@ changing PYTHONPATH::
         execv("/usr/bin/python", argv);
     }
 
+This binary is debuggable, but gdb doesn't find debug information
+at startup. Hopefully we can find a way to transplant the debug
+information from the system Python to the Python wrapper...

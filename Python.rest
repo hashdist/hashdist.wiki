@@ -1,5 +1,21 @@
-Foo
-===
+Python
+======
 
-Bar
----
+
+
+
+
+Using the system Python
+-----------------------
+
+We could support the system Python by having a small C wrapper
+changing PYTHONPATH::
+
+    #include <unistd.h>
+    #include <stdlib.h>
+
+    int main(int argc, char *argv[]) {
+        setenv("PYTHONPATH", "/foo/bar", 1);
+        execv("/usr/bin/python", argv);
+    }
+

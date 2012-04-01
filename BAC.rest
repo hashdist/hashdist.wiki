@@ -22,7 +22,7 @@ The BAC store is a directory structure on disk that looks roughly like this::
 Source fetching
 ---------------
 
-The first feature of BAC is managing downloading source code and labeling it, so that it can be referred to in build instructions.
+The first feature of BAC is managing downloading source code and labeling it, so that it can be referred to in build instructions::
 
     bac fetch /path/to/bacstore http://python.org/ftp/python/2.7.2/Python-2.7.2.tar.bz2 [optional md5 hash]
     bac fetch /path/to/bacstore https://github.com/numpy/numpy.git 72185d34170369ec07e8e84ed18d2f6a814e327a

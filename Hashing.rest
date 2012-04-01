@@ -19,3 +19,7 @@ Example::
     h.update('TO HASH')
     h.update('ALSO HASH THIS')
     base64.b64encode(h.digest(), altchars='-_').replace('=', '')
+
+Output::
+
+    Out[8]: 'mheIiqyFVX61qnGc53ZhR-uqVsY'

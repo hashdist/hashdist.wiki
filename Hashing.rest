@@ -10,3 +10,12 @@ visually distinguishes the hashes from those of git.
 
 Hashes are easily computed using the hashlib and base64 Python
 modules.
+
+Example::
+
+    import hashlib
+    import base64
+    h = hashlib.sha1()
+    h.update('TO HASH')
+    h.update('ALSO HASH THIS')
+    base64.b64encode(h.digest(), altchars='-_')

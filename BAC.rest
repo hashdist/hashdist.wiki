@@ -73,14 +73,15 @@ Build specification
 
 The build specification fully describes a build, so that it can be hashed. Example::
 
-    { 'dependencies' :
+    { 'name' : 'mypackage',
+      'dependencies' :
         { 'numpy' : 'numpy-345wr23wrfw3r4w',
           'blas' : 'ATLAS-32rasdfasdfasdf',
           'gcc' : 'gcc-324qwed32e2q3d',
           'python' : 'python-q324rfaewfcwqrf',
           'bash' : 'bash-34raewfvq23rw'
         },
-      'copy-files' : ['/home/dagss/qsnake/foo/spkgs/mypackage.install'],
+      'copy-files' : ['/path/to/qsnake/spkgs/mypackage.install'],
       'files' : {
           'filename' : 'mypackage.ini',
           'contents' : [

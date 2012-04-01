@@ -81,9 +81,10 @@ The build specification fully describes a build, so that it can be hashed. Examp
           'python' : 'python-q324rfaewfcwqrf',
           'bash' : 'bash-34raewfvq23rw'
         },
+      'depend-files' : ['/usr/include/foo.h'],
       'copy-files' : ['/path/to/qsnake/spkgs/mypackage.install'],
-      'files' : {
-          'filename' : 'mypackage.ini',
+      'files' : [
+        {'filename' : 'mypackage.ini',
           'contents' : [
               'somearg = foo'
           ]},
@@ -96,6 +97,7 @@ The build specification fully describes a build, so that it can be hashed. Examp
                 'export CFLAGS=-O3',
                 'bash mypackage.install']
          },
+      'hash-payload': ['foo']
     }
 
 (Note: lists of strings are multi-line strings encoded as json)
@@ -111,8 +113,11 @@ dependencies
   environment variables when running the build script. These strings are included
   in the hash.
 
+depend-files
+  (Unordered list) These files 
+
 copy-files
-  Lists files reachable on the local filesystem. The *contents* of these files are included
+  (Unordered list) Lists files reachable on the local filesystem. The *contents* of these files are included
   in the hash, and the file copied to the build directory.
 
 files
@@ -132,3 +137,33 @@ build/script
   Simply the script given to the interpreter. If ``$1`` is found in the interpreter command
   line, this is saved to file and passed as that argument. Otherwise, feed it on standard input.
 
+hash-payload
+  (Ordered list) Additional bytes to throw into the hash (for the purposes of the caller)
+
+The build environment
+---------------------
+
+By specification, the build process should always. When one depends on the host environment, this should be captured  in the hash.
+
+However, actually achieving this relies on the trusting of the packages' build scripts. These are encouraged to use an ``LD_PRELOAD`` sandbox to enforce this, but there is no way for BAC to enforce this.
+
+As hinted to above in the ``source gcc/build_env`` line, there should be ways to quickly set up the necesarry build environment provided by the build artifacts one depends on. BAC may lay down some guidelines/conventions/utilities for this, or even build a full throw-away prefix for the build (details TBD).
+
+Post-processing
+---------------
+
+The build artifact directories from a successful build are write-protected.
+
+Profile building
+----------------
+
+Borrowing terminology from NIX, a ``profile`` is a build artifact that contains symlinks into all of its dependencies.
+
+It may make sense to either build this functionality into the ``bac`` executable, or to do it in a build-script that is fed to BAC the usual way.
+
+Fake build artifacts for host system software
+---------------------------------------------
+
+One may wish to have fake build artifacts for system software simply to make the build process simpler for depending packages. If a package needs perl to build; it could access ``$perl/bin/perl``, and then one would need a fake ``perl`` build artifact if one wishes to use the system perl.
+
+This should probably be implemented without any support in BAC. E.g., one can call ``perl -v`` and put the results in ``hash-payload`` or ``files``, and then let the build script be a series of ``ln -s`` commands.

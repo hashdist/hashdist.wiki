@@ -50,12 +50,11 @@ to get a shell with the profile prefixed to PATH.
 
 Command list:
 
- * shell - Described above
- * bacspec numpy - Get the spec.json to build numpy with BAC using this
-   configuration
-
- * debug numpy - Get a shell that drops into the build directory after
-   BAC has done its unpacking/copying/environment setup; then echo the
-   commands that would have been run to the console; and ask the user
-   to investigate
+* shell - Described above
+* bacspec numpy - Get the spec.json to build numpy with BAC using this
+  configuration
+* debug numpy - Get a shell that drops into the build directory after
+  BAC has done its unpacking/copying/environment setup; then echo the
+  commands that would have been run to the console; and ask the user
+  to investigate
 

@@ -11,29 +11,42 @@ The BAC store
 The BAC store is a directory structure on disk that looks roughly like this::
 
     $bacstore/sources/python-2.7.1.tar.gz  # cached downloaded tarball
-    $bacstore/sources/numpy.git           # raw git repository
-    $bacstore/sources/...
-    $bacstore/sources/links/hKUWhBuneltGSN4s0N-LMOpG27Q -> ../python-2.7.1.tar.gz # lookup by hash
+    $bacstore/sources/numpy.git            # raw git repository
+    $bacstore/sourcedb/hKUWhBuneltGSN4s0N-LMOpG27Q # see bac fetch command
 
     $bacstore/builds/python-hvfkN-qlp-zhXR3cuerq6jd2Z7g/bin/python # already produces builds
     $bacstore/builds/...
 
     $backstore/tmp/numpy-6dcfXufJLW3J6S-9rRe4vUlBj5g/.... # build in progress or failed
 
-The BAC command-line program
-----------------------------
+Source fetching
+---------------
 
-::
+The first feature of BAC is managing downloading source code and labeling it, so that it can be referred to in build instructions.
 
-    bac fetch /path/to/bacstore http://python.org/ftp/python/2.7.2/Python-2.7.2.tar.bz2
+    bac fetch /path/to/bacstore http://python.org/ftp/python/2.7.2/Python-2.7.2.tar.bz2 [optional md5 hash]
+    bac fetch /path/to/bacstore https://github.com/numpy/numpy.git 72185d34170369ec07e8e84ed18d2f6a814e327a
 
-Downloads a tarball to the store, and prints the hash for it to standard output. Then that tarball can be looked up by that hash in the future.
+Each of these commands will
 
-::
+* Download the given sources to ``$backstore/sources`` (this may be a ``wget`` or a ``git clone`` or a ``git remote add ...; git fetch ...``)
+* Make a label (such as ``rDR41po8gfpi5g9cNpYWWk5easQ``)
+* Create a database file in ``$bacstore/sourcedb/$label`` containing the location of the downloaded source (i.e. a tarfile; or a git repo + a git commit)
+
+The sister command takes a label for a set of sources and unpacks them::
+
+    bac unpack rDR41po8gfpi5g9cNpYWWk5easQ [dest-dir]
+
+(be aware of the ``git archive`` command when implementing this).
+
+Building artifacts
+------------------
+
+The following command,::
 
      bac build /path/to/bacstore mybuild.json
 
-Attempts to do a specific build, as specified by the ``mybuild.json`` build specification file. The build specification file is described below.
+ensures that the build specified by the ``mybuild.json`` is available in the store (by building it if necesarry), and returns its location. The build specification file is described below.
 
 On success, returns (on standard output) the resulting path to the built package. This could have been built on the fly, or been found already existing in the cace. (Some status information should be provided as one goes too so that one can tail logfiles etc. too; all easily parseable by a scripted called).
 
@@ -67,7 +80,12 @@ The build specification fully describes a build, so that it can be hashed. Examp
           'python' : 'python-q324rfaewfcwqrf',
           'bash' : 'bash-34raewfvq23rw'
         },
-      'files' : ['/home/dagss/qsnake/foo/spkgs/mypackage.install'],
+      'copy-files' : ['/home/dagss/qsnake/foo/spkgs/mypackage.install'],
+      'files' : {
+          'filename' : 'mypackage.ini',
+          'contents' : [
+              'somearg = foo'
+          ]},
       'sources' : '6dcfXufJLW3J6S-9rRe4vUlBj5g',
       'build' : 
           { 'interpreter' : '$bash/bin/bash --someflag $1',
@@ -78,6 +96,8 @@ The build specification fully describes a build, so that it can be hashed. Examp
                 'bash mypackage.install']
          },
     }
+
+(Note: lists of strings are multi-line strings encoded as json)
 
 name
   Will be prepended to the hash string in the cache (for human-readability).
@@ -90,12 +110,15 @@ dependencies
   environment variables when running the build script. These strings are included
   in the hash.
 
-files
+copy-files
   Lists files reachable on the local filesystem. The *contents* of these files are included
   in the hash, and the file copied to the build directory.
 
+files
+  Files that should be created verbatim in the build directory.
+
 sources
-  The hash-key for a tarball or git commit for the sources that should be built.
+  The label for the tarball or git commit for the sources that should be built (as passed to ``bac unpack``).
   This must have been previously downloaded using ``bac fetch``.
 
 build/interpreter
@@ -106,6 +129,5 @@ build/interpreter
 
 build/script
   Simply the script given to the interpreter. If ``$1`` is found in the interpreter command
-  line, this is saved to file and passed as that argument. Otherwise, feed on standard input.
-
+  line, this is saved to file and passed as that argument. Otherwise, feed it on standard input.
 

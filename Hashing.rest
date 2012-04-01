@@ -18,4 +18,4 @@ Example::
     h = hashlib.sha1()
     h.update('TO HASH')
     h.update('ALSO HASH THIS')
-    base64.b64encode(h.digest(), altchars='-_')
+    base64.b64encode(h.digest(), altchars='-_').replace('=', '')

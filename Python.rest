@@ -2,11 +2,24 @@ Python
 ======
 
 
-
-
-
-Using the system Python
+Finding Python packages
 -----------------------
+
+If we use hardlinks, then Python will pick up site-packages from the
+profile. However, this may actually destroy how Python is intended to
+work -- if you use the system Python, you probably want to use the
+site-packages on the system as well. At any rate, relying on hardlinks
+for this doesn't work on clusters and seems overall fragile.
+
+If we use symlinks, then we need to modify PYTHONPATH. Either by
+a) always have the user import a PYTHONPATH into the users environment,
+or b) by, per profile, compile a wrapper binary, as described below,
+so that only PATH (or the absolute path to the Python binary) is
+needed.
+
+
+Creating a wrapper
+------------------
 
 We could support the system Python by having a small C wrapper
 changing PYTHONPATH::

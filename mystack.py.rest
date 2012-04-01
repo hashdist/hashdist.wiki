@@ -7,6 +7,8 @@ Script format
 As the low-level stringing-together build mechanism, we have an
 API that allows writing Python scripts like this ("mystack.py")::
 
+    import hashdist
+
     system = hashdist.HostSystemPackageProvider()
     qsnake = hashdist.SpkgPackageProvider('/home/dagss/qsnake/spkgs')
     pypi = hashdist.PyPIPackageProvider('http://pypi.python.org')

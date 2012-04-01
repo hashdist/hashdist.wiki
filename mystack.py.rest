@@ -21,11 +21,12 @@ API that allows writing Python scripts like this ("mystack.py")::
     # or: blas = system.ATLAS(version='3.8.4', libpath='/sysadmins/stupid/path/for/ATLAS')
 
     intel = system.intel_compilers()
+    gcc = system.gcc_compilers()
 
     python = system.python()
     petsc = qsnake.petsc(blas=blas, compiler=intel)
-    petsc4py = qsnake.petsc4py(petsc=petsc)
-    numpy = spkg.numpy(blas=blas, compiler=intel, CFLAGS='-O0')
+    petsc4py = qsnake.petsc4py(petsc=petsc, compiler=gcc, python=python )
+    numpy = spkg.numpy(python=python, blas=blas, compiler=intel, CFLAGS='-O0')
     jinja2 = pypi.jinja2(python=python)
 
     profile = hashdist.profile([python, petsc, numpy, jinja2])

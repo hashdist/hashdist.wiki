@@ -29,11 +29,13 @@ The BAC command-line program
 Downloads a tarball to the store, and prints the hash for it to standard output. Then that tarball can be looked up by that hash in the future.
 
 ::
+
      bac build /path/to/bacstore mybuild.json
 
 Attempts to do a specific build, as specified by the ``mybuild.json`` build specification file. The build specification file is described below.
 
 ::
+
      bac debug /path/to/bacstore mybuild.json
 
 Like build, but only goes through setting up the environment for the build, then echoes the commands that it would have executed had a build been requested, then drops into a shell.

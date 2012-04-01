@@ -48,7 +48,7 @@ The following command,::
 
 ensures that the build specified by the ``mybuild.json`` is available in the store (by building it if necesarry), and returns its location. The build specification file is described below.
 
-On success, returns (on standard output) the resulting path to the built package. This could have been built on the fly, or been found already existing in the cace. (Some status information should be provided as one goes too so that one can tail logfiles etc. too; all easily parseable by a scripted called).
+On success, returns (on standard output) the resulting path to the built package. This could have been built on the fly, or been found already existing in the cache. (Some status information should be provided as one goes too so that one can tail logfiles etc. too; all easily parseable by a scripted called).
 
 In the event of a failure, a directory will be left in ``$bacstore/tmp`` that can be inspected for post-mortem debugging. It is the responsibility of the caller to remove this.
 

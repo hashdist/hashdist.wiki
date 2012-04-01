@@ -159,7 +159,7 @@ Profile building
 
 Borrowing terminology from NIX, a ``profile`` is a build artifact that contains symlinks into all of its dependencies.
 
-It may make sense to either build this functionality into the ``bac`` executable, or to do it in a build-script that is fed to BAC the usual way.
+It may make sense to either build this functionality into BAC, or to do it in a build-script that is fed to BAC the usual way.
 
 Fake build artifacts for host system software
 ---------------------------------------------

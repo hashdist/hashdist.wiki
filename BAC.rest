@@ -67,13 +67,10 @@ The build specification fully describes a build, so that it can be hashed. Examp
           'python' : 'python-q324rfaewfcwqrf',
           'bash' : 'bash-34raewfvq23rw'
         },
-      
       'files' : ['/home/dagss/qsnake/foo/spkgs/mypackage.install'],
-  
       'sources' : '6dcfXufJLW3J6S-9rRe4vUlBj5g',
-
-      'build_cmd' : 
-          { 'interpreter' : '$bash/bin/bash -flags',
+      'build' : 
+          { 'interpreter' : '$bash/bin/bash --someflag $1',
             'script' : [
                 'source $gcc/build_env',
                 'export USE_FROBNICATOR=True',
@@ -81,4 +78,34 @@ The build specification fully describes a build, so that it can be hashed. Examp
                 'bash mypackage.install']
          },
     }
+
+name
+  Will be prepended to the hash string in the cache (for human-readability).
+
+dependencies
+  Specifies *existing* build artifacts that is depended upon by this build.
+  If these are not present already, fail. 
+  The full expanded list of dependencies should be present (it is *not* known that numpy
+  once upon a time depended on Python). Each dependency will be present in the
+  environment variables when running the build script. These strings are included
+  in the hash.
+
+files
+  Lists files reachable on the local filesystem. The *contents* of these files are included
+  in the hash, and the file copied to the build directory.
+
+sources
+  The hash-key for a tarball or git commit for the sources that should be built.
+  This must have been previously downloaded using ``bac fetch``.
+
+build/interpreter
+  The interpreter command that is used (including arguments).
+  Can be a command to be looked up in the environment PATH (``bash``),
+  or a full path (starts with ``/``), or it can start with ``$`` and one of the keys of the ``dependencies``
+  dict, in which case one can select a binary from a previously built artifact.
+
+build/script
+  Simply the script given to the interpreter. If ``$1`` is found in the interpreter command
+  line, this is saved to file and passed as that argument. Otherwise, feed on standard input.
+
 

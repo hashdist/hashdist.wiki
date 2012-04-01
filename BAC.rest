@@ -24,6 +24,7 @@ The BAC command-line program
 ----------------------------
 
 ::
+
     bac fetch /path/to/bacstore http://python.org/ftp/python/2.7.2/Python-2.7.2.tar.bz2
 
 Downloads a tarball to the store, and prints the hash for it to standard output. Then that tarball can be looked up by that hash in the future.
@@ -34,6 +35,16 @@ Downloads a tarball to the store, and prints the hash for it to standard output.
 
 Attempts to do a specific build, as specified by the ``mybuild.json`` build specification file. The build specification file is described below.
 
+On success, returns (on standard output) the resulting path to the built package. This could have been built on the fly, or been found already existing in the cace. (Some status information should be provided as one goes too so that one can tail logfiles etc. too; all easily parseable by a scripted called).
+
+In the event of a failure, a directory will be left in ``$bacstore/tmp`` that can be inspected for post-mortem debugging. It is the responsibility of the caller to remove this.
+
+::
+
+    bac check /path/to/bacstore mybuild.json
+
+Checks if the build is already present
+
 ::
 
      bac debug /path/to/bacstore mybuild.json
@@ -43,3 +54,31 @@ Like build, but only goes through setting up the environment for the build, then
 More commands that should be the responsibility of BAC:
 
 * Garbage collection
+
+Build specification
+-------------------
+
+The build specification fully describes a build, so that it can be hashed. Example::
+
+    { 'dependencies' :
+        { 'numpy' : 'numpy-345wr23wrfw3r4w',
+          'blas' : 'ATLAS-32rasdfasdfasdf',
+          'gcc' : 'gcc-324qwed32e2q3d',
+          'python' : 'python-q324rfaewfcwqrf',
+          'bash' : 'bash-34raewfvq23rw'
+        },
+      
+      'files' : ['/home/dagss/qsnake/foo/spkgs/mypackage.install'],
+  
+      'sources' : '6dcfXufJLW3J6S-9rRe4vUlBj5g',
+
+      'build_cmd' : 
+          { 'interpreter' : '$bash/bin/bash -flags',
+            'script' : [
+                'source $gcc/build_env',
+                'export USE_FROBNICATOR=True',
+                'export CFLAGS=-O3',
+                'bash mypackage.install']
+         },
+    }
+

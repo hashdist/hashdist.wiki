@@ -5,7 +5,7 @@ Script format
 -------------
 
 As the low-level stringing-together build mechanism, we have an
-API that allows writing Python scripts like this ("mystack.py"):
+API that allows writing Python scripts like this ("mystack.py")::
 
     system = hashdist.AlreadyInstalledOnSystemSource()
     spkg = hashdist.SpkgPackageProvider('/home/dagss/...')

@@ -117,7 +117,7 @@ dependencies
   in the hash.
 
 depend-files
-  (Unordered list) These files 
+  (Unordered list) *Contents* of these files is included in hash.
 
 copy-files
   (Unordered list) Lists files reachable on the local filesystem. The *contents* of these files are included

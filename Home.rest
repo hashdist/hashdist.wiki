@@ -2,4 +2,4 @@ Hashdist
 ========
 
 
-* `Python <Python>`_
+* `Python <wiki/Python>`_

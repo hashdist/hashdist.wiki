@@ -3,12 +3,6 @@ Design of Hashdist
 
 Hashdist should be designed as a collection of relatively independent tools.
 
-+------------------------------------------+------------------------------------+
-| Layer 1: Varnish, metadata               | Allow ``hdist install joblib``     |
-+------------------------------------------+------------------------------------+
-| Layer 2: hashdist Python package,        | Full stack description,            |
-|          `mystack.py <wiki/mystack.py>`_ | but much manual wiring             |
-+------------------------------------------+------------------------------------|
-| Layer 3: `Build cache <wiki/BAC>`_       | Only individual package builds     |
-+------------------------------------------+------------------------------------+ 
-
+* Layer 1: Varnish, metadata. Allow ``hdist install joblib``
+* Layer 2: `hashdist Python package <wiki/hashdistpackage.py>`_: Stack description  
+* Layer 3: `Build cache <wiki/BAC>`_, only individual package builds

@@ -9,19 +9,17 @@ However, the reality is perhaps that for most users, *none* of the current distr
 
 While the lack of sophistication makes it easy to just roll your own distribution, it also means that it is difficult to create a single distribution that is flexible enough for all users. Sophistication must be added, but carefully.
 
-We believe current distributions lack the following important features:
+* We believe current distributions lack the following important feature: *A stateless approach to the software stack*. Current solutions are all full of state; the distribution is the result of which chain of package install commands has been run; custom software installs blends with and overwrites the state of the software distribution. One should be able to *declare* the distribution one wants, and then *build* it.
 
-* A stateless approach to the software stack. Current solutions are all full of state; the distribution is the result of which chain of package install commands has been run; custom software installs blends with and overwrites the state of the software distribution. One should be able to *declare* the distribution one wants, and then *build* it.
+* Reliable caching, so that a full rebuild of the entire software stack is *fast*. This makes the stateless approach practical: Uninstalling or upgrading software becomes a matter of changing the declaration and do a full rebuild.
 
-* Reliable caching of builds. Uninstalling or upgrading software then becomes a matter of changing the declaration, and do a full rebuild.
-
-* Make your software stack *branchable*. Jumping between different customizations of your software stack, or go back in time or replicate somebody else's environment, should be as simple (and quick!) as jumping around in git branches.
+* Make the software stack *branchable*. Jumping between different customizations of your software stack, or go back in time or replicate somebody else's environment, should be as simple (and quick!) as jumping around in git branches.
 
 
 Step 1
 ------
 
-We do **not** intend to make this happen simply by providing the 15th source distribution to rule them all. Each distribution was created for a specific use-case, and we can have no hope of understanding them all well enough.
+We do **not** intend to make this happen simply by providing the 15th source distribution to rule them all. Each distribution was created for a specific use-case, and we can have no hope of understanding them all well enough, at least yet.
 
 Instead, we want to develop standalone backend tools that can improve the state of the art in Python software distribution in general. Ourselves we will focus on refactoring two different non-root source distributions, qsnake and python-hpcmp (with different package formats), in order to make them use a common tool stack.
 

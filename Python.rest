@@ -1,27 +1,30 @@
 Python
 ======
 
+Approach 1: Hardlinking/copying executable
+------------------------------------------
 
-Finding Python packages
------------------------
+If we use hardlinks (same filesystem) or copy the executable (different filesystem) into the profile bin-dir,
+then Python will pick up site-packages from the
+profile. However, if you use the system Python, you probably want to use the
+site-packages on the system as well, so that probably requires
+a "host-python-packages" wrapper package that would install symlinks to the system
+python packages as well.
 
-If we use hardlinks, then Python will pick up site-packages from the
-profile. However, this may actually destroy how Python is intended to
-work -- if you use the system Python, you probably want to use the
-site-packages on the system as well. At any rate, relying on hardlinks
-for this doesn't work on clusters and seems overall fragile.
+Approach 2: Symlinking and setting PYTHONPATH
+---------------------------------------------
 
-If we use symlinks, then we need to modify PYTHONPATH. Either by
+If we use a symlink to the Python interpreter, then we need to modify PYTHONPATH. Either by
 a) always have the user import a PYTHONPATH into the users environment,
 or b) by, per profile, compile a wrapper binary, as described below,
 so that only PATH (or the absolute path to the Python binary) is
 needed.
 
 
-Creating a wrapper
-------------------
+Creating a PYTHONPATH-setting wrapper
+'''''''''''''''''''''''''''''''''''''
 
-We could support the system Python by having a small C wrapper
+A variation on the symlink approach would be support the system Python by having a small C wrapper
 changing PYTHONPATH::
 
     #include <unistd.h>

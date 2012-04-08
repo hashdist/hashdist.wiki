@@ -5,7 +5,7 @@ Hashdist
 
 Many attempts already exists, mostly in the form of source or binary distributions shipping a self-contained silo of Python and non-Python software: EPD, SAGE, Python(x,y), FEMHub, qsnake, python-hpcmp, and numerous in-house solutions in research institutions. A common pattern currently is that when none of the existing options fits, one creates a new one. This is particularly the case in HPC, where customization for a specific cluster is vital.
 
-However, the reality is perhaps that for most users, *none* of the current distributions fit their usecase. A common pattern is to pick the one that comes closest, then manually patch and install software into it, to the point that one dares not make an upgrade to newer software.
+However, the reality is perhaps that for most users, *none* of the current distributions fit their usecase. A common pattern is to pick the one that comes closest, then manually patch and install software into it, to the point that one dares not make an upgrade to the next distribution release.
 
 While the lack of sophistication makes it easy to just roll your own distribution, it also means that it is difficult to create a single distribution that is flexible enough for all users. Sophistication must be added, but carefully.
 

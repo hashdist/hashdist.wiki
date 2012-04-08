@@ -1,0 +1,12 @@
+Design of Hashdist
+==================
+
+Hashdist should be designed as a collection of relatively independent tools.
+
+==========================                ==============================
+Layer 1: Varnish, metadata                Allow ``hdist install joblib``
+--------------------------                ------------------------------
+Layer 2: `mystack.py <wiki/mystack.py>`_  Explicit distribution description,
+
+asdf    asdfasdf
+======  ========

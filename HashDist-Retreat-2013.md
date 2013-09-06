@@ -18,6 +18,7 @@ Right now hashdist is usable by a few folks, we want to make sure we are able to
   * HPC: Stampede, Garnett
   * Mac OS X
   * Windows
+* See how to tackle some of the many [issues](https://github.com/hashdist/hashdist/issues)
 
 Notes
 -----

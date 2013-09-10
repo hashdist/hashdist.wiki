@@ -23,6 +23,20 @@ Right now hashdist is usable by a few folks, we want to make sure we are able to
 Notes
 -----
 
+### High Priority Tasks
+
+* DSL discussion
+* Local package caches (source cache)
+* full build of "python-hpcmp2"
+* Determine marketing strategy
+  * what do we name things
+  * How many repositories do we need? (Just One)
+  * Everything works from the start
+* Switch --depth=1 for commits
+* Reuse as much into a build commits
+* Relocatability is only imposed for binary distribution into arbitrary paths
+* Remove imposing exec(), HPC systems have no dynamic process management from MPI)
+
 
 Results
 -------

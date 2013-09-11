@@ -1,4 +1,4 @@
-```
+```yaml
 expr: machine == 'lonestar'
 condition:
   expr: mkl and toolchain == 'intel'

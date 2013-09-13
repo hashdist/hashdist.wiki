@@ -31,14 +31,13 @@ The `profile.yaml` looks like:
 extends:
   github: hashdist/hashstack # short-hand for git repo on github
   commit: 944564aed98829110d75e66f52f1b71ae8c74c25
-  file: linux.yaml
+  file: packages/linux.yaml
 
 # Any configurable options that the stack configuration can react to.
 # This is in addition to options set in parent profile
 parameters:
   blas: openblas
   make_ncores: 4
-  hdf_cache_strategy: fooification
 
 # List of packages to use from the host system, and to build
 packages:
@@ -57,8 +56,8 @@ The `linux.yaml` file looks similar to this; it mainly sets a bunch of parameter
 The Hashstack repo looks like this:
 
 ```yaml
-linux.yaml
-cygwin.yaml
+profiles/linux.yaml
+profiles/cygwin.yaml
 pkgs/hdf/hdf-1.6.yaml
 pkgs/hdf/hdf-1.8.yaml
 base/autotools.yaml
@@ -101,9 +100,9 @@ build-stages:
 
 on-import:
   - set: HDFLS
-    value: ${ARTIFACT}/bin/hdfls
-  - set: HDF_CACHE_STRATEGY
-    value: ${hdf_cache_strategy}  # hmm... ${parameters.hdf_cache_strategy}?
+    value: ${ARTIFACT}/bin/hdfls # ARTIFACT is special-cased
+  - set: MY_VARIABLE_FROM_PROFILE_PARAMETERS
+    value: ${my_variable} # get this from parameters
 ```
 
 The set of build stages are arbitrary, typical ones are `configure`, `make`, `install`; one can insert ones own stages between these. `base/autotools.yaml` is what provides the basic definition of stages:

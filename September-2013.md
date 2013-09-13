@@ -38,7 +38,7 @@ extends:
 parameters:
   blas: openblas
   make_ncores: 4
-  hdf_cache_strategy: frobnicate
+  hdf_cache_strategy: fooification
 
 # List of packages to use from the host system, and to build
 packages:

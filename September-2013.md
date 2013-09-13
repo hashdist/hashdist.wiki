@@ -56,7 +56,7 @@ The `linux.yaml` file looks similar to this; it mainly sets a bunch of parameter
 
 The Hashstack repo looks like this:
 
-```
+```yaml
 linux.yaml
 cygwin.yaml
 pkgs/hdf/hdf-1.6.yaml
@@ -108,7 +108,7 @@ on-import:
 
 The set of build stages are arbitrary, typical ones are `configure`, `make`, `install`; one can insert ones own stages between these. `base/autotools.yaml` is what provides the basic definition of stages:
 
-```
+```yaml
 build-stages:
 
   - name: configure
@@ -128,7 +128,7 @@ build-stages:
 
 Every package spec yaml file can be optionally backed by a corresponding Python file; `base/autotools.py` may look like this:
 
-```
+```python
 from hashdist.recipe import stage
 import common  # the 'base' directory is at front of sys.path
 
@@ -154,7 +154,7 @@ def configure(params, pkg, stage_args):
 ```
 
 And `common.py` looks like this:
-```
+```python
 from hashdist.recipe import stage
 
 def rpath_flags(config, pkgvar):

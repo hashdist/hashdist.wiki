@@ -4,7 +4,7 @@ For the remainder, assume `hit` is somehow put in `$PATH`.
 
 For every stack/software profile you use a personal git repository to configure it, which typically has a single file,
 
-```
+```bash
 $ pwd
 /home/dagss/stacks
 $ hit clone --name=myprofile git://github.com/hashdist/profile-template myprofile

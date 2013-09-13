@@ -33,9 +33,12 @@ extends:
   commit: 944564aed98829110d75e66f52f1b71ae8c74c25
   file: linux.yaml
 
-# Any configurable options that the stack configuration can react to
+# Any configurable options that the stack configuration can react to.
+# This is in addition to options set in parent profile
 parameters:
   blas: openblas
+  make_ncores: 4
+  hdf_cache_strategy: frobnicate
 
 # List of packages to use from the host system, and to build
 packages:
@@ -43,7 +46,134 @@ packages:
     - python
     - gcc
   build:
-    - mpich
-    - mpi4py
+    - mpi: mpich/1.4.3  # use 'mpich/1.4.3' concrete package as the 'mpi' package
+    - mpi4py/5.4.3
 ```
 
+The `linux.yaml` file looks similar to this; it mainly sets a bunch of parameters.
+
+## Package specifications
+
+The Hashstack repo looks like this:
+
+```
+linux.yaml
+cygwin.yaml
+pkgs/hdf/hdf-1.6.yaml
+pkgs/hdf/hdf-1.8.yaml
+base/autotools.yaml
+base/autotools.py
+base/cmake.yaml
+base/cmake.py
+base/common.py
+```
+
+The `linux.yaml` and `cygwin.yaml` sits "under" the `profile.yaml` file above and has the same format (they are profile specs).
+
+The files under `pkgs` are *package recipes*, and the files under `base` are template package recipes one can extend from. A package recipe format is loosely based on the conda `meta.yaml` for the metadata, but has loads of non-conda things in it. Example `pkgs/hdf/hdf-1.8.py`:
+
+```yaml
+# metadata
+package:
+  name: hdf5
+  version: 1.8
+
+source:
+   url: http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.10-patch1.tar.bz2
+   key: tar.bz2:fevpwnqvvwpgr5gv2ghlwepeu47sv3hd
+
+requirements:
+  build: [python]
+  run: [python]
+
+# build information
+extends: autotools  # base-recipe in `base` to extend
+
+build-stages:
+
+  - name: configure
+    override: true
+    with-map:
+      szlib: szip
+      zlib: zlib
+    enable: [myfeature]
+    set-env-FLAGS: true  # set CFLAGS, LDFLAGS, etc.
+
+on-import:
+  - set: HDFLS
+    value: ${ARTIFACT}/bin/hdfls
+  - set: HDF_CACHE_STRATEGY
+    value: ${hdf_cache_strategy}  # hmm... ${parameters.hdf_cache_strategy}?
+```
+
+The set of build stages are arbitrary, typical ones are `configure`, `make`, `install`; one can insert ones own stages between these. `base/autotools.yaml` is what provides the basic definition of stages:
+
+```
+build-stages:
+
+  - name: configure
+
+  - name: make
+    handler: bash
+    after: configure
+    export-without-hashing:
+        MAKE_NCORES: ${make_ncores}
+    bash: $MAKE -j$MAKE_NCORES
+
+  - name: install
+    handler: bash
+    after: make
+    bash: $MAKE install
+```
+
+Every package spec yaml file can be optionally backed by a corresponding Python file; `base/autotools.py` may look like this:
+
+```
+from hashdist.recipe import stage
+import common  # the 'base' directory is at front of sys.path
+
+@stage()
+def configure(params, pkg, stage_args):
+    line = ['./configure', '--prefix="${ARTIFACT}"']
+    with_map = stage_args.get('with-map', {})
+    CFLAGS = []
+    LDFLAGS = []
+    for dep in pkg.deps.values():
+        flag_name = with_map.get(dep.name, dep.var)
+        line.append('--with-%s="${%s}"' % (flag_name, dep.var))
+        CFLAGS.append('-I${%s}/include' % dep.var)
+        LDFLAGS.append('-L ${%s}/lib' % dep.var)
+        LDFLAGS.append(rpath_flags(profile_config, dep.var))
+    for enable in stage_args.get('enable', []):
+        line.append('--enable-%s' % enable)
+
+    if stage_args.get('set-env-FLAGS', True):
+        line.append('CFLAGS="%s"' % ' '.join(CFLAGS))
+        line.append('LDFLAGS="%s"' % ' '.join(LSFLAGS))
+    return [line]
+```
+
+And `common.py` looks like this:
+```
+from hashdist.recipe import stage
+
+def rpath_flags(config, pkgvar):
+    if config.platform == 'linux' and config.toolchain == 'gnu':
+        return '-Wl,-R -Wl,"${%s}"/lib' % pkgvar
+    else:
+        raise NotImplementedError()
+
+@stage
+def bash(params, pkg, stage_args):
+    return [stage_args['bash']]
+
+@stage
+def patch(params, pkg, stage_args):
+    return ['patch -p1 < ../files/%s' % patch for patch in stage_args['patches']]
+```
+
+Rules for the stage handlers:
+
+ * Each function returns a list of bash script lines
+ * The "handler" attribute determines which `@stage`-decorated function to run
+ * If no "handler" attribute exists, it defaults to the name of the stage (`name: configure` implies `handler: configure` by default)

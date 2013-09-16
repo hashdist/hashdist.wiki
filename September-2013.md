@@ -29,9 +29,9 @@ The `profile.yaml` looks like:
 # We extend/override an ancestor profile, which can be pointed to either locally
 # or in a git repo 
 extends:
-  github: hashdist/hashstack # short-hand for git repo on github
-  commit: 944564aed98829110d75e66f52f1b71ae8c74c25
-  file: packages/linux.yaml
+  - profile: packages/linux.yaml
+    url: github:hashdist/hashstack # short-hand for git repo on github
+    key: git:944564aed98829110d75e66f52f1b71ae8c74c25
 
 # Any configurable options that the stack configuration can react to.
 # This is in addition to options set in parent profile

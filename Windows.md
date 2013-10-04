@@ -31,8 +31,7 @@ bootstrap the rest of your dependencies:
 #clone proteus and checkout pre-1.0 branch 
 git clone -b cygwin-hack https://github.com/erdc-cm/proteus.git 
 cd proteus 
-make stack # will clone hashstack and checkout the right branch, 
-bootstrap Cygwin, then call update 
+make stack # will clone hashstack and checkout the right branch, bootstrap Cygwin, then call update 
 make install # will build and locally install Proteus 
 make check 
 make parallel_check 

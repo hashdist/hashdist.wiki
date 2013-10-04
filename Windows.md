@@ -22,7 +22,7 @@ Now test your python with the following command:
 
 It should print out a UUID string, that looks something like: 5036a1d1-f92c-424c-8c50-911068179022 
 
-## Build HashStack on Cygwin 
+## Build Proteus and HashStack on Cygwin 
 
 If you've got a functional Git, Python, and Make, HashStack will 
 bootstrap the rest of your dependencies: 

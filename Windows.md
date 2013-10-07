@@ -1,6 +1,6 @@
 # Overview
 
-HashDist is currently being developed to support common, modern operating systems, including Windows, OS X, and Linux.  Recall that there are two components to HashDist. The `hit` tool only relies on Python and git and has been ported to Windows via the Cygwin environment.  The HashStack represents the collection of all packages that we currently know how to build.  Many, but not all packages from the HashStack have also been ported to Windows via Cygwin.
+HashDist is currently being developed to support common, modern operating systems, including Windows, OS X, and Linux.  Recall that there are two components to HashDist. The `hit` tool only relies on Python and Git and has been ported to Windows via the Cygwin environment.  The HashStack represents the collection of all packages that we currently know how to build.  Many, but not all packages from the HashStack have also been ported to Windows via Cygwin.
 
 Windows development has currently been focused on 64-bit Cygwin, and is still quite new, but we'd love some users to test it out and report any issues.  We'd also love to see MinGW or UWIN ports!  Please let us know if you're interested in seeing this as well, and how you would like to get involved.
 

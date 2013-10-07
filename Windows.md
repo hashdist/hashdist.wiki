@@ -7,11 +7,11 @@ Windows development has currently been focused on 64-bit Cygwin, and is still qu
 # Installation Instructions (Cygwin 64)
 
 Download Cygwin's [setup-x86_64.exe](http://cygwin.com/setup-x86_64.exe 
-) and install Git, wget, Make and Python using the GUI installer.
+) and install Git, wget, Make and Python using the GUI installer.  Make sure that you setup-x86_64.exe is accessible from the Cygwin command line and on the PATH.  You may need to run your terminal in administrator mode in order for this to work.
 
 ## CPython workaround 
 
-Although a patch is currently in review by the Cygwin maintainers, if you want a functioning Cygwin 64 Python you currently need to patch the (currently) broken CPython install on Cygwin.  
+~~Although a patch is currently in review by the Cygwin maintainers, if you want a functioning Cygwin 64 Python you currently need to patch the (currently) broken CPython install on Cygwin.~~  Do not use the below patch.  Instead, make sure that the output of `cygcheck.exe -c python` shows that your python is at 2.7.5-3 or greater and that the uuid test passes.
 
     wget http://bugs.python.org/file31377/uuid.patch 
     patch -d /usr/lib/python2.7 -p2 < uuid.patch 

@@ -11,16 +11,18 @@ Download Cygwin's [setup-x86_64.exe](http://cygwin.com/setup-x86_64.exe
 
 ## CPython workaround 
 
-~~Although a patch is currently in review by the Cygwin maintainers, if you want a functioning Cygwin 64 Python you currently need to patch the (currently) broken CPython install on Cygwin.~~  Do not use the below patch.  Instead, make sure that the output of `cygcheck.exe -c python` shows that your python is at 2.7.5-3 or greater and that the uuid test passes.
+~~Although a patch is currently in review by the Cygwin maintainers, if you want a functioning Cygwin 64 Python you currently need to patch the (currently) broken CPython install on Cygwin.~~  As of Oct 3, python-2.7.5-3 is available in the official Cygwin repositories.  Please make sure that the output of `cygcheck.exe -c python` shows that your Python installation is at 2.7.5-3 or greater and that the uuid test passes.
 
     wget http://bugs.python.org/file31377/uuid.patch 
     patch -d /usr/lib/python2.7 -p2 < uuid.patch 
 
-Now test your python with the following command: 
+### UUID Test
+
+Test your Python with the following command: 
 
     python -c "import uuid; print(uuid.uuid4())" 
 
-It should print out a UUID string, that looks something like: 5036a1d1-f92c-424c-8c50-911068179022 
+It should print out a UUID string that looks something like: 5036a1d1-f92c-424c-8c50-911068179022 
 
 ## Build Proteus and HashStack on Cygwin 
 

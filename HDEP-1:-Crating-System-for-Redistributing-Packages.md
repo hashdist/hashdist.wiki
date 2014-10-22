@@ -1,6 +1,6 @@
 <table>
 <tr><td> Status </td><td> Active</td></tr>
-<tr><td> Authors </td><td> Aron Ahmadia <aron@ahmadia.net></br> Volker Braun</td></tr>
+<tr><td> Authors </td><td> Aron Ahmadia <aron@ahmadia.net> and Volker Braun</td></tr>
 <tr><td> Created </td><td> October 22, 2014</td></tr>
 <tr><td> Updated </td><td> October 22, 2014</td></tr>
 <tr><td> Discussion </td><td>  </td></tr>

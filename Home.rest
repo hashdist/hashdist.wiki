@@ -31,11 +31,11 @@ Instead, we want to develop standalone backend tools that can improve the state 
 Step 2
 ------
 
-When a handful of existing source distributions becoming more sophisticated, one can start thinking about creating a new distribution that is flexible enough to fit in all the existing usecases, and work for all the users whom the current solutions do not work for.
+When a handful of existing source distributions becoming more sophisticated, one can start thinking about creating a new distribution that is flexible enough to fit in all the existing use cases, and work for all the users whom the current solutions do not work for.
 
 Status
 ------
 
-Hashdist is in the planning stage. During 2012, Ondřej Čertík and Dag Sverre Seljebotn will each (likely) have two months of funding to work on this.
+HashDist is currently in active beta.  See http://hashdist.github.io/ for more information.
 
 * `Python <wiki/Python>`_

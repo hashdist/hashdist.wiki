@@ -37,5 +37,3 @@ Status
 ------
 
 HashDist is currently in active beta.  See http://hashdist.github.io/ for more information.
-
-* `Python <wiki/Python>`_

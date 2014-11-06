@@ -28,6 +28,7 @@ We propose to introduce a new object for relocating build artifacts between comp
 * **Crate (noun)** - An archived build store object with all absolute paths prefixed using a common variable string
 * **crate (verb)** - Transform a build spec to a Crate.  Note that this can copy an existing build store object (instead of building a new one) if it has a sufficiently long absolute install name path.
 * **uncrate (verb)** - Transform a Crate to a build store object.  Unpacks and processes all strings containing the variable string to the installed name path.  Note that uncrating does not destroy the Crate object.
+* **path rectification (verb)** - The act of rewriting absolute paths in the artifact text files and binaries.
 
 ## Interface
 

@@ -1,8 +1,8 @@
 <table>
 <tr><td> Status </td><td> Active</td></tr>
 <tr><td> Authors </td><td> Aron Ahmadia <aron@ahmadia.net> and Volker Braun</td></tr>
-<tr><td> Created </td><td> October 22, 2014</td></tr>
-<tr><td> Updated </td><td> October 28, 2014</td></tr>
+<tr><td> Created </td><td> 22 October, 2014</td></tr>
+<tr><td> Updated </td><td> 6 November, 2014</td></tr>
 <tr><td> Discussion </td><td> <a href="https://github.com/hashdist/hashdist/issues/288">https://github.com/hashdist/hashdist/issues/288</a> </td></tr>
 <tr><td> Implementation </td><td> N/A </td></tr>
 </table>
@@ -25,7 +25,7 @@ We propose to introduce a new object for relocating build artifacts between comp
 
 ## Terminology
 
-* **Crate (noun)** - A build store object with all absolute paths prefixed using a common variable string
+* **Crate (noun)** - An archived build store object with all absolute paths prefixed using a common variable string
 * **crate (verb)** - Transform a build spec to a Crate.  Note that this can copy an existing build store object (instead of building a new one) if it has a sufficiently long absolute install name path.
 * **uncrate (verb)** - Transform a Crate to a build store object.  Unpacks and processes all strings containing the variable string to the installed name path.  Note that uncrating does not destroy the Crate object.
 

@@ -2,7 +2,7 @@
 <tr><td> Status </td><td> Active</td></tr>
 <tr><td> Authors </td><td> Aron Ahmadia <aron@ahmadia.net> and Volker Braun</td></tr>
 <tr><td> Created </td><td> October 22, 2014</td></tr>
-<tr><td> Updated </td><td> October 22, 2014</td></tr>
+<tr><td> Updated </td><td> December 8, 2014</td></tr>
 <tr><td> Discussion </td><td> <a href="https://github.com/hashdist/hashdist/issues/289">https://github.com/hashdist/hashdist/issues/289</a> </td></tr>
 <tr><td> Implementation </td><td> N/A </td></tr>
 </table>
@@ -20,8 +20,8 @@ Developer Alice has created a new Package foo.  foo depends on having a BLAS ins
 extends:
  - name: hashstack
    url: https://github.com/hashdist/hashstack.git
-   key: git:1a97d560b12d86d8c36f8e574a1ebb3ea00067b7
-   file: common.yaml
+   key: git:cfcf8e1978405eb1282fbcbc14e0ba8287c38b50
+   file: config.yaml
 
 packages:
   blas:

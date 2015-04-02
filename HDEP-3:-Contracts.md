@@ -16,8 +16,9 @@ else:
 ...and so on. But going this route doesn't allow people to "plug in" new
 alternatives by simply adding package spec -- it is not modular and composable.
 
-We propose to add a concept of a "contract". A contract
-has a name, a specific set of parameters,
+We propose to add a concept of a "contract". A contract is a bit like a virtual dependency in Debian, but is parametrizable.
+
+A contract has a name, a specific set of parameters,
 and optionally assertions that checks the contract. (However the main 'contract'
 is verbal in documentation of what the contract 'means', we can never hope to
 write assertions that cover everything. Assertions are very much an in-principle

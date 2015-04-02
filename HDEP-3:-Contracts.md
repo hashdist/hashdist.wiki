@@ -6,10 +6,12 @@ or "ATLAS" or "host-accelerate". To spec a generic stack reusable between system
 you either need a separate file per platform (as typically done today), or
 some features to do something like
 
+```
 if platform == 'darwin':
     use accelerate as blas
 else:
     use openblas as blas
+```
 
 ...and so on. But going this route doesn't allow people to "plug in" new
 alternatives by simply adding package spec -- it is not modular and composable.

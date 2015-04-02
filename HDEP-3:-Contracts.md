@@ -91,3 +91,15 @@ packages:
   numpy:
     # no blas passed, so we will satisfy this with a blas with efficiency=1
 ```
+
+- We probably only instantiate a single package per contract to start with, so that dolfin and numpy are guaranteed to end up with same blas below:
+
+```
+packages:
+  numpy:
+    # no blas
+  dolfin:
+    # no blas
+```
+
+We may want to lift this requirement in the future, but this is better seen as part of generic multi-instantiation of packages (think LLVM for both Julia and Numba..) and is left out of this spec.

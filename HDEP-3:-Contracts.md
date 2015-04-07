@@ -46,7 +46,7 @@ contract blas:
 
 (A longer-term idea is to also have a "probes" section where you can put code that, e.g., extracts a version number -- then that code can be run both in a host environment to probe for software, and on built-from-source software as an extra assertion. But that's for the future.)
 
-One a contract is defined, a build spec can elect to declare that it satisfies a contract:
+Once a contract is defined, a build spec can elect to declare that it satisfies a contract:
 
 ```
 extends: [base_package]

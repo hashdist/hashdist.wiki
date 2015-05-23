@@ -25,10 +25,11 @@ https://www.dropbox.com/developers/apps. Next, add the remote:
 
 ![Get app info](https://dl.dropboxusercontent.com/u/26353144/how_to_add_app/getAppInfo.png)
 
-- Enter the storage (dropbox), app name, ID and secret  into the `hit remote` add command
+- Enter the storage (dropbox), app name, ID and secret  into the `hit remote add` command
 
 ```bash
-$ hit remote add --pcs='dropbox' --app-name='hd_osx' --app-id='xyz' --app-secret='abc'
+$ hit remote add --pcs='dropbox' --app-name='hashdist_linux2' \
+--app-id='xyz' --app-secret='abc'
 Authorize URL:
 
 https://api.dropbox.com/1/oauth2/authorize?response_type=code&client_id=blahblah&state=specstuffstuff

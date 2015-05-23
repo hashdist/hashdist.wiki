@@ -13,20 +13,19 @@ Currently, only common cloud-based storage is supported
 Example:: **First**, create a dropbox app for your remote at
 https://www.dropbox.com/developers/apps. Next, add the remote:
 ```
-
-1. Create an app at [https://www.dropbox.com/developers/apps](https://www.dropbox.com/developers/apps)
+- Create an app at [https://www.dropbox.com/developers/apps](https://www.dropbox.com/developers/apps)
 
 ![Create app](https://dl.dropboxusercontent.com/u/26353144/how_to_add_app/createApp.png)
 
-2. Enter your app name and give it  "sandboxed" settings
+- Enter your app name and give it  "sandboxed" settings
 
 ![App settings](https://dl.dropboxusercontent.com/u/26353144/how_to_add_app/appSettings.png)
 
-3. Get the app ID and secret
+- Get the app ID and secret
 
 ![Get app info](https://dl.dropboxusercontent.com/u/26353144/how_to_add_app/getAppInfo.png)
 
-4. Enter the storage (dropbox), app name, ID and secret  into the `hit remote` add command
+- Enter the storage (dropbox), app name, ID and secret  into the `hit remote` add command
 
 ```bash
 $ hit remote add --pcs='dropbox' --app-name='hd_osx' --app-id='xyz' --app-secret='abc'
@@ -39,12 +38,12 @@ Copy paste in browser, authorize, then input full callback URL or authorization 
 
 ```
 
-4. Copy and paste the url into your browser, click "Allow", copy the authorization code, and paste it back into the terminal.
+- Copy and paste the url into your browser, click "Allow", copy the authorization code, and paste it back into the terminal.
 
 ![Get app info](https://dl.dropboxusercontent.com/u/26353144/how_to_add_app/grantAccess.png)
 
-5. Check
+- Check
 
 ```
-hit remote -v --test-pcs
+hit remote show -v --test-pcs
 ```

@@ -46,5 +46,5 @@ Copy paste in browser, authorize, then input full callback URL or authorization 
 - Check
 
 ```
-hit remote show -v --test-pcs
+hit remote show -v --check
 ```

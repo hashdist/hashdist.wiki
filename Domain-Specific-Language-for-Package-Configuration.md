@@ -24,4 +24,4 @@ rules:
 
 By declaring defaults and then override these with more specific rules for specific situations,the amount of manual duplication of configuration is much reduced, and it is easier to quickly get an overview of the available editions and how they differ in nature.
 
-The configuration file format will be based on the popular YAML format (http://yaml.org)in order to avoid having to develop a new parser. While the central theme is explained above,the exact specification and features of the file format must be developed while the format is continuously tried out in a real setting. As before, we will use python‐hpcmp as the testbed to ensure that the solution is pragmatic and works in a real setting.
+The configuration file format will be based on the popular YAML format (http://yaml.org) in order to avoid having to develop a new parser. While the central theme is explained above,the exact specification and features of the file format must be developed while the format is continuously tried out in a real setting. As before, we will use python‐hpcmp as the testbed to ensure that the solution is pragmatic and works in a real setting.
